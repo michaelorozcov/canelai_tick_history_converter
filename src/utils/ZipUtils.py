@@ -1,17 +1,18 @@
 import zipfile
 
 from pathlib import Path
+from typing import List
 
 
 class ZipUtils:
 
     @staticmethod
-    def unzip_files(src_path: Path, target_path: Path) -> None:
+    def unzip_file(src_file: Path, target_folder: Path) -> None:
+        target_folder.mkdir(exist_ok=True)
+        ZIP_READ_MODE: str = "r"
+        zipfile.ZipFile(file=src_file, mode=ZIP_READ_MODE).extractall(target_folder)
 
-        target_path.mkdir(exist_ok=True)
-        read_mode: str = "r"
-
-        for zip_file in sorted(src_path.glob("*.zip")):
-            print("Unzip: ", zip_file.name)
-            with zipfile.ZipFile(zip_file, read_mode) as zip_ref:
-                zip_ref.extractall(target_path)
+    @staticmethod
+    def unzip_files(src_files: List[Path], target_folder: Path) -> None:
+        for file in src_files:
+            ZipUtils.unzip_file(file, target_folder)
