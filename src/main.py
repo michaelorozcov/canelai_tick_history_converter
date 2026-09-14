@@ -1,16 +1,17 @@
-from typing import List
 from pathlib import Path
+from app.Converter import Converter
 
-from utils.ZipUtils import ZipUtils
-from utils.MT5Utils import MT5Utils
 
-zip_files_path: Path = Path(input("Enter zip files directory: "))
+def process_path(src: Path) -> None:
 
-if not zip_files_path:
-    raise
+    absolute: Path = src.absolute()
 
-print("Reading: ", zip_files_path)
+    print("Reading: ", absolute)
 
-ZipUtils.unzip_files(zip_files_path, zip_files_path)
-MT5Utils.convert_files_to_mt5(zip_files_path)
-MT5Utils.merge_mt5_files(zip_files_path)
+    if absolute.exists():
+        Converter.convert_zip_files(absolute)
+    else:
+        print("Not valid directory: ", absolute)
+
+
+process_path(Path(input("Enter zip files directory: ")))
